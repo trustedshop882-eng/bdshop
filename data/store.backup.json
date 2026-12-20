@@ -1,0 +1,564 @@
+{
+  "settings": {
+    "shopName": "Trusted Shop",
+    "headerTagline": "আপনার বিশ্বস্ত অনলাইন শপ",
+    "waNumber": "8801854999250",
+    "merchantNumber": "01854999250",
+    "insideLabel": "ঢাকার ভেতরে",
+    "insideCharge": 60,
+    "outsideLabel": "সারা বাংলাদেশ",
+    "outsideCharge": 120,
+    "postofficeCharge": 30,
+    "freeDeliveryMinAmount": 1000,
+    "showBanner": "yes",
+    "bannerText": "স্বাগতম আমাদের অনলাইন শপে! সেরা মানের পণ্য ও দ্রুত হোম ডেলিভারি",
+    "bannerImage": "",
+    "shopLogo": "",
+    "footerText": "© ২০২৬ Trusted Shop — সর্বস্বত্ব সংরক্ষিত।",
+    "footerImage": "",
+    "qrImage": "",
+    "siteUrl": "",
+    "allCatLabel": "সকল প্রোডাক্ট",
+    "shopAddress": "ঢাকা, বাংলাদেশ",
+    "googleScriptUrl": "https://script.google.com/macros/s/AKfycbwAsmPxR987xlxtXrnXRPAxDcNvkOIr5BR4AKwmoOnh25mWgvjjEkaEEjHqXUI8FZ2hGg/exec",
+    "orderEmail": "trustedstore882@gmail.com",
+    "fontScale": 100,
+    "enableVariants": true,
+    "highlightedProductIds": [],
+    "facebookUrl": "https://facebook.com/trustedshopbd",
+    "youtubeUrl": "https://youtube.com/@trustedshopbd",
+    "socialFollowDiscountEnabled": true,
+    "socialFollowDiscountPercent": 5,
+    "announcementEnabled": true,
+    "announcementEn": "Free Delivery on 1000 tk Shipping",
+    "announcementBn": "টেস্ট",
+    "updatedAt": 1797627440781,
+    "promoBanners": [
+      {
+        "id": "slide-bkash",
+        "imageUrl": "",
+        "titleEn": "15% Off on bKash Payment",
+        "titleBn": "বিকাশ পেমেন্টে ১৫% ছাড়",
+        "subtitleEn": "Instant savings on electronics, gadgets & daily essentials.",
+        "badgeEn": "SPECIAL DEAL",
+        "enabled": true
+      },
+      {
+        "id": "slide-hidden",
+        "imageUrl": "",
+        "titleEn": "Disabled Slide",
+        "titleBn": "লুকানো স্লাইড",
+        "badgeEn": "HIDDEN",
+        "enabled": false
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": 101,
+      "title": "হেডফোন",
+      "price": 650,
+      "isFreeDelivery": false,
+      "status": "Active",
+      "category": "ইলেকট্রনিক্স",
+      "subCategory": "হেডফোন ও সাউন্ড",
+      "emoji": "🎧",
+      "description": "হাই-কোয়ালিটি সাউন্ড ও ডিপ বেস সমৃদ্ধ প্রিমিয়াম হেডফোন। দীর্ঘক্ষণ ব্যবহারে আরামদায়ক এবং টেকসই।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 102,
+      "title": "ঘড়ি",
+      "price": 850,
+      "category": "ফ্যাশন",
+      "subCategory": "",
+      "emoji": "⌚",
+      "description": "আধুনিক ও স্টাইলিশ ডিজাইনের হাতঘড়ি। ক্যাজুয়াল ও ফরমাল সব পোশাকের সাথে মানানসই।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 103,
+      "title": "সব ধরনের আন্ডারগার্মেন্টস (অন্তর্বাস)",
+      "price": 250,
+      "category": "পোশাক",
+      "subCategory": "",
+      "emoji": "🩲",
+      "description": "১০০% সফট কটন ও আরামদায়ক ফেব্রিকে তৈরি সব সাইজের আন্ডারগার্মেন্টস।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 104,
+      "title": "ইলেকট্রনিক্স সামগ্রী",
+      "price": 500,
+      "category": "ইলেকট্রনিক্স",
+      "subCategory": "লাইট ও অন্যান্য",
+      "emoji": "🔌",
+      "description": "দৈনন্দিন ব্যবহারের প্রয়োজনীয় ও মানসম্মত বিভিন্ন ইলেকট্রনিক্স সামগ্রী।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 105,
+      "title": "চার্জার",
+      "price": 350,
+      "category": "মোবাইল ও এক্সেসরিজ",
+      "subCategory": "",
+      "emoji": "🔋",
+      "description": "ফাস্ট চার্জিং সাপোর্টেড নিরাপদ ও টেকসই মোবাইল চার্জার। ওভার-ভোল্টেজ প্রোটেকশন যুক্ত।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 106,
+      "title": "চার্জার ফ্যান এবং ছোট ফ্যান",
+      "price": 750,
+      "category": "ইলেকট্রনিক্স",
+      "subCategory": "চার্জার ফ্যান ও মিনি ফ্যান",
+      "emoji": "🌀",
+      "description": "লোডশেডিংয়ের জন্য শক্তিশালী ব্যাটারি ব্যাকআপ সমৃদ্ধ রিচার্জেবল চার্জার ফ্যান ও পোর্টেবল মিনি ফ্যান।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 107,
+      "title": "ক্যালকুলেটর",
+      "price": 420,
+      "category": "অফিস ও স্টেশনারি",
+      "subCategory": "",
+      "emoji": "🧮",
+      "description": "দোকান, অফিস ও শিক্ষার্থীদের হিসাব-নিকাশের জন্য নির্ভুল ও টেকসই ডিজিটাল ক্যালকুলেটর।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 108,
+      "title": "সানগ্লাস (চশমা)",
+      "price": 380,
+      "category": "চশমা",
+      "subCategory": "",
+      "emoji": "🕶️",
+      "description": "UV প্রোটেকশন যুক্ত স্টাইলিশ সানগ্লাস (চশমা), যা রোদের তীব্র আলো থেকে চোখকে সুরক্ষা দেয়।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 109,
+      "title": "ক্যাবলস (চার্জিং ও ডেটা ক্যাবল)",
+      "price": 180,
+      "category": "মোবাইল ও এক্সেসরিজ",
+      "subCategory": "",
+      "emoji": "➰",
+      "description": "Type-C, Micro USB এবং Lightning ফাস্ট চার্জিং ও হাই-স্পিড ডেটা ট্রান্সফার ক্যাবল।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 110,
+      "title": "পোশাক",
+      "price": 950,
+      "category": "পোশাক",
+      "subCategory": "",
+      "emoji": "👗",
+      "description": "আকর্ষণীয় ডিজাইন ও উন্নত মানের কাপড়ের তৈরি আরামদায়ক পোশাক কালেকশন।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 111,
+      "title": "জুয়েলারি",
+      "price": 300,
+      "category": "মনিহারি",
+      "subCategory": "",
+      "emoji": "💍",
+      "description": "নিখুঁত কারুকাজের ফ্যাশনেবল ছোট গহনা ও জুয়েলারি সামগ্রী, যেকোনো অনুষ্ঠানের জন্য উপযোগী।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 112,
+      "title": "রুপার গহনা",
+      "price": 1200,
+      "category": "মনিহারি",
+      "subCategory": "",
+      "emoji": "✨",
+      "description": "খাঁটি মানের রুপার তৈরি নান্দনিক ডিজাইনের গহনা, দীর্ঘদিন উজ্জ্বল থাকে।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 113,
+      "title": "নাকফুল (নোজপিন)",
+      "price": 150,
+      "category": "মনিহারি",
+      "subCategory": "",
+      "emoji": "💎",
+      "description": "পাথর ও মেটালের আকর্ষণীয় ডিজাইনের নাকফুল (নোজপিন), ত্বকের জন্য সম্পূর্ণ নিরাপদ।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 114,
+      "title": "তালা",
+      "price": 280,
+      "category": "মনিহারি",
+      "subCategory": "",
+      "emoji": "🔒",
+      "description": "মজবুত স্টিল বডির নিরাপত্তা তালা, ঘর, দোকান বা ব্যাগের সুরক্ষার জন্য নির্ভরযোগ্য।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 115,
+      "title": "ছোটখাটো প্রয়োজনীয় ওষুধপত্র",
+      "price": 200,
+      "category": "পার্সোনাল কেয়ার",
+      "subCategory": "",
+      "emoji": "💊",
+      "description": "প্রাথমিক চিকিৎসার প্রয়োজনীয় ফার্স্ট-এইড সামগ্রী ও সাধারণ ওষুধপত্র।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 116,
+      "title": "মোজা",
+      "price": 120,
+      "category": "পোশাক",
+      "subCategory": "",
+      "emoji": "🧦",
+      "description": "সফট কটন ও ঘাম শোষণকারী আরামদায়ক ফরমাল ও ক্যাজুয়াল মোজা।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 117,
+      "title": "গেঞ্জি (ভেস্ট)",
+      "price": 220,
+      "category": "পোশাক",
+      "subCategory": "",
+      "emoji": "🎽",
+      "description": "১০০% সুতি কাপড়ের তৈরি আরামদায়ক ও টেকসই গেঞ্জি (ভেস্ট)।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 118,
+      "title": "জুতা",
+      "price": 1150,
+      "category": "ফ্যাশন",
+      "subCategory": "",
+      "emoji": "👟",
+      "description": "হালকা ওজন ও মজবুত সোলের স্টাইলিশ জুতা, প্রতিদিনের হাঁটাচলায় দারুণ আরামদায়ক।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 119,
+      "title": "জুতার সোল (ইনসোল)",
+      "price": 150,
+      "category": "ফ্যাশন",
+      "subCategory": "",
+      "emoji": "👟",
+      "description": "পায়ের ব্যথা কমাতে ও জুতার ভেতরে বাড়তি আরামের জন্য সফট কুশন ইনসোল।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 120,
+      "title": "বেল্ট",
+      "price": 450,
+      "category": "বেল্ট",
+      "subCategory": "",
+      "emoji": "👖",
+      "description": "টেকসই লেদার ও মজবুত বকলেস যুক্ত স্টাইলিশ বেল্ট।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 121,
+      "title": "শার্ট / টি-শার্ট",
+      "price": 550,
+      "category": "পোশাক",
+      "subCategory": "",
+      "emoji": "👕",
+      "description": "কালার গ্যারান্টি সহ আরামদায়ক কটন শার্ট ও টি-শার্ট কালেকশন।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 122,
+      "title": "মানিব্যাগ",
+      "price": 480,
+      "category": "মানিব্যাগ",
+      "subCategory": "",
+      "emoji": "👛",
+      "description": "টাকা ও কার্ড গুছিয়ে রাখার জন্য প্রিমিয়াম মানের টেকসই মানিব্যাগ।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 123,
+      "title": "চাবির রিং",
+      "price": 100,
+      "category": "মনিহারি",
+      "subCategory": "",
+      "emoji": "🔑",
+      "description": "আকর্ষণীয় ও মজবুত ডিজাইনের চাবির রিং।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 124,
+      "title": "রিমোট",
+      "price": 250,
+      "category": "ইলেকট্রনিক্স",
+      "subCategory": "মাল্টিপ্লাগ ও রিমোট",
+      "emoji": "🎛️",
+      "description": "টিভি, এসি এবং স্মার্ট ডিভাইসের জন্য রেসপন্সিভ ও টেকসই রিমোট কন্ট্রোল।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 125,
+      "title": "বিছানার চাদর (সিঙ্গেল এবং ডাবল)",
+      "price": 850,
+      "category": "হোম ডেকোর",
+      "subCategory": "",
+      "emoji": "🛏️",
+      "description": "রঙ পাকা ও আরামদায়ক সুতি কাপড়ের সিঙ্গেল এবং ডাবল বিছানার চাদর (বালিশের কভারসহ)।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 126,
+      "title": "নেইল কাটার (নখ কাটার যন্ত্র)",
+      "price": 120,
+      "category": "পার্সোনাল কেয়ার",
+      "subCategory": "",
+      "emoji": "✂️",
+      "description": "মরিচা প্রতিরোধী স্টেইনলেস স্টিলের ধারালো নেইল কাটার।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 127,
+      "title": "কম্বাইন্ড মাল্টিপ্লাগ",
+      "price": 380,
+      "category": "ইলেকট্রনিক্স",
+      "subCategory": "মাল্টিপ্লাগ ও রিমোট",
+      "emoji": "🔌",
+      "description": "একসাথে একাধিক ইলেকট্রনিক ডিভাইস নিরাপদে চালানোর জন্য হেভি-ডিউটি কম্বাইন্ড মাল্টিপ্লাগ।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 128,
+      "title": "এন্টি কাটার",
+      "price": 90,
+      "category": "অফিস ও স্টেশনারি",
+      "subCategory": "",
+      "emoji": "🔪",
+      "description": "কাগজ, কার্টন ও প্যাকেজিং কাটার জন্য ধারালো ও নিরাপদ লক সিস্টেম যুক্ত এন্টি কাটার।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 129,
+      "title": "সোল্ডারিং আয়রন (তাতাল)",
+      "price": 320,
+      "category": "ইলেকট্রনিক্স",
+      "subCategory": "সোল্ডারিং ও টুলস",
+      "emoji": "🛠️",
+      "description": "দ্রুত গরম হয় এমন টেকসই ও পেশাদার মানের ইলেকট্রিক সোল্ডারিং আয়রন (তাতাল)।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 130,
+      "title": "রজন (রসিন)",
+      "price": 80,
+      "category": "ইলেকট্রনিক্স",
+      "subCategory": "সোল্ডারিং ও টুলস",
+      "emoji": "🟡",
+      "description": "সোল্ডারিংয়ের কাজ নিখুঁত ও পরিষ্কার করার জন্য উন্নত মানের রজন (রসিন)।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 131,
+      "title": "সোল্ডারিং পেস্ট",
+      "price": 110,
+      "category": "ইলেকট্রনিক্স",
+      "subCategory": "সোল্ডারিং ও টুলস",
+      "emoji": "🧪",
+      "description": "সার্কিট ও তার সহজে ঝালাই করার জন্য হাই-কোয়ালিটি সোল্ডারিং পেস্ট।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 132,
+      "title": "ইউএসবি হাব (USB Hub)",
+      "price": 350,
+      "category": "ইলেকট্রনিক্স",
+      "subCategory": "ইউএসবি হাব ও গ্যাজেট",
+      "emoji": "🖧",
+      "description": "কম্পিউটার বা ল্যাপটপে একসাথে একাধিক পেনড্রাইভ ও ডিভাইস যুক্ত করার হাই-স্পিড ইউএসবি হাব।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 133,
+      "title": "টেপ (কসটেপ / ইলেকট্রিক টেপ)",
+      "price": 60,
+      "category": "ইলেকট্রনিক্স",
+      "subCategory": "সোল্ডারিং ও টুলস",
+      "emoji": "🎞️",
+      "description": "শক্তিশালী আঠালো যুক্ত কসটেপ এবং নিরাপদ ইনসুলেশন ইলেকট্রিক টেপ।",
+      "images": [],
+      "variants": []
+    },
+    {
+      "id": 134,
+      "title": "সাদা বিছানার চাদর",
+      "price": 900,
+      "category": "হোম ডেকোর",
+      "subCategory": "",
+      "emoji": "🛏️",
+      "description": "হোটেল ও ঘরের আভিজাত্যের জন্য ধবধবে সাদা ও সফট কটন বিছানার চাদর।",
+      "images": [],
+      "variants": []
+    }
+  ],
+  "vouchers": [
+    {
+      "code": "SAVE10",
+      "type": "percentage",
+      "value": 10,
+      "description": "১০% ফ্ল্যাট ডিসকাউন্ট পান!"
+    },
+    {
+      "code": "CASH200",
+      "type": "fixed",
+      "value": 200,
+      "description": "২০০ টাকা সরাসরি ক্যাশব্যাক!"
+    }
+  ],
+  "categories": [
+    "মোবাইল ও এক্সেসরিজ",
+    "পার্সোনাল কেয়ার",
+    "ফ্যাশন",
+    "পোশাক",
+    "মনিহারি",
+    "অফিস ও স্টেশনারি",
+    "ইলেকট্রনিক্স",
+    "হোম ডেকোর",
+    "বেল্ট",
+    "মানিব্যাগ",
+    "চশমা"
+  ],
+  "subCategories": {
+    "ইলেকট্রনিক্স": [
+      "হেডফোন ও সাউন্ড",
+      "চার্জার ফ্যান ও মিনি ফ্যান",
+      "মাল্টিপ্লাগ ও রিমোট",
+      "ইউএসবি হাব ও গ্যাজেট",
+      "সোল্ডারিং ও টুলস",
+      "লাইট ও অন্যান্য"
+    ]
+  },
+  "variantPresets": [
+    {
+      "name": "সাইজ",
+      "options": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "name": "কালার",
+      "options": [
+        "কালো",
+        "সাদা",
+        "লাল",
+        "নীল",
+        "সবুজ"
+      ]
+    },
+    {
+      "name": "মডেল",
+      "options": [
+        "স্ট্যান্ডার্ড",
+        "প্রো",
+        "আল্ট্রা"
+      ]
+    },
+    {
+      "name": "ওজন / পরিমাণ",
+      "options": [
+        "২৫০ গ্রাম",
+        "৫০০ গ্রাম",
+        "১ কেজি"
+      ]
+    }
+  ],
+  "orders": [],
+  "fraudBlacklist": [],
+  "pathaoConfig": {
+    "environment": "production",
+    "clientId": "",
+    "clientSecret": "",
+    "username": "",
+    "password": "",
+    "storeId": ""
+  },
+  "analytics": {
+    "dailyPageViews": {
+      "2026-12-18": 12
+    },
+    "visitorIdsByDate": {
+      "2026-12-18": [
+        "smoke-v1",
+        "v_mxtftcaq_ilvyz6f3",
+        "v_mxti587k_j0p9933y",
+        "v_mxti5ss2_hlz3oq2f"
+      ]
+    },
+    "allTimeVisitorIds": [
+      "smoke-v1",
+      "v_mxtftcaq_ilvyz6f3",
+      "v_mxti587k_j0p9933y",
+      "v_mxti5ss2_hlz3oq2f"
+    ],
+    "productViewsTotal": {
+      "101": 1
+    },
+    "productViewsDaily": {
+      "2026-12-18": {
+        "101": 1
+      }
+    },
+    "leads": [
+      {
+        "id": "p_01711112222",
+        "name": "Smoke Test",
+        "phone": "01711112222",
+        "interestedProduct": "Store Checkout",
+        "dateISO": "2026-12-18",
+        "createdAt": 1797625389320,
+        "updatedAt": 1797625389320,
+        "status": "Did Not Complete Order"
+      }
+    ]
+  },
+  "customers": [],
+  "reviews": [],
+  "adminAuth": {
+    "hash": "02c0b7bcc4d2aa75332fb32dadfd4eba09d1d351ca7215a94d20a12c40f4ebc9"
+  },
+  "tokenSecret": "491f10eedb15ca1be1566d1b571d435186877f12c43214d7ee1a2ab40a369fd4"
+}

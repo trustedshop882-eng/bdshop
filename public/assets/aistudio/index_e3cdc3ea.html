@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trusted Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- হেডার সেকশন -->
+    <header class="shop-header">
+        <div class="header-inner">
+            <div class="brand-area">
+                <img id="display-shop-logo" class="shop-logo" src="" alt="Shop Logo" style="display:none;">
+                <div>
+                    <h1 id="display-shop-name">Trusted Shop</h1>
+                    <p id="display-header-tagline" class="header-tagline">আপনার বিশ্বস্ত অনলাইন শপ</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button type="button" class="cart-toggle-btn" onclick="toggleCartPanel()">
+                    🛒 কার্ট (<span id="cart-count">0</span>)
+                </button>
+                <button type="button" id="secret-admin-btn" class="admin-lock-btn" title="Admin Login"></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- মেইন কন্টেইনার -->
+    <main class="main-container">
+
+        <!-- অ্যাডমিন ড্যাশবোর্ড ও কন্ট্রোল প্যানেল -->
+        <section id="admin-panel-box" class="admin-panel" style="display:none;">
+            <div class="panel-header">
+                <h2>📊 অ্যাডমিন ড্যাশবোর্ড ও কন্ট্রোল প্যানেল</h2>
+                <button type="button" class="logout-btn" onclick="logoutAdmin()">লগআউট ও বন্ধ করুন</button>
+            </div>
+
+            <div class="admin-stats-grid">
+                <div class="stat-card">
+                    <span>মোট অর্ডার</span>
+                    <strong id="dash-total-orders">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>মোট বিক্রি</span>
+                    <strong>৳ <span id="dash-total-sales">0</span></strong>
+                </div>
+            </div>
+
+            <div class="admin-tiles-grid">
+                <div class="admin-tile" onclick="switchAdminTab('settings', this)">⚙ ইউজার ও শপ সেটিংস</div>
+                <div class="admin-tile" onclick="switchAdminTab('vouchers', this)">🖨 প্রিন্ট ও অর্ডার</div>
+                <div class="admin-tile" onclick="switchAdminTab('catalog', this)">🎨 হেডার, ব্যানার ও ফুটার</div>
+                <div class="admin-tile" onclick="switchAdminTab('products', this)">📦 প্রোডাক্ট ম্যানেজমেন্ট</div>
+            </div>
+
+            <!-- ট্যাব ১: ইউজার ও শপ সেটিংস -->
+            <div id="admin-tab-settings" class="admin-tab-content" style="display:none;">
+                <form id="store-settings-form" class="admin-form">
+                    <label>দোকানের নাম (হেডার টাইটেল)</label>
+                    <input type="text" id="set-shop-name" required>
+
+                    <label>WhatsApp হেল্প নম্বর (880 সহ)</label>
+                    <input type="text" id="set-wa-number" required>
+
+                    <label>বিকাশ / নগদ পেমেন্ট নম্বর</label>
+                    <input type="text" id="set-merchant-number" required>
+
+                    <label>পোস্ট অফিস ডেলিভারি চার্জ (৳)</label>
+                    <input type="number" id="set-postoffice-charge" value="30">
+
+                    <label>অপশন ১ নাম</label>
+                    <input type="text" id="set-inside-label">
+
+                    <label>অপশন ১ চার্জ (৳)</label>
+                    <input type="number" id="set-inside-charge">
+
+                    <label>অপশন ২ নাম</label>
+                    <input type="text" id="set-outside-label">
+
+                    <label>অপশন ২ চার্জ (৳)</label>
+                    <input type="number" id="set-outside-charge">
+
+                    <label>দোকানের সম্পূর্ণ ঠিকানা (ইনভয়েসের জন্য)</label>
+                    <input type="text" id="set-shop-address">
+
+                    <label>ওয়েবসাইট URL (QR কোড / বারকোড স্ক্যানের জন্য)</label>
+                    <input type="url" id="set-site-url">
+
+                    <label>শপের ফন্ট সাইজ</label>
+                    <select id="set-font-scale">
+                        <option value="100">স্বাভাবিক</option>
+                        <option value="112">বড় (ডিফল্ট)</option>
+                        <option value="125">আরও বড়</option>
+                        <option value="140">সবচেয়ে বড়</option>
+                    </select>
+
+                    <h4>🔗 Google Apps Script সেটআপ</h4>
+                    <label>Google Apps Script Web App URL (অর্ডার Google Sheet ও WhatsApp-এর জন্য)</label>
+                    <input type="url" id="set-google-script-url" placeholder="https://script.google.com/macros/s/.../exec">
+                    <div class="small-note">অর্ডার কনফার্ম হলেই এই লিংকে অর্ডারের সব তথ্য যাবে এবং Google Sheet-এ জমা হবে।</div>
+
+                    <button type="submit" class="save-btn">সেটিংস সেভ ও লাইভ আপডেট করুন</button>
+                </form>
+
+                <form id="password-change-form" class="admin-form" autocomplete="off">
+                    <h4>🔑 অ্যাডমিন পাসওয়ার্ড পরিবর্তন</h4>
+                    <label>বর্তমান পাসওয়ার্ড</label>
+                    <input type="password" id="pw-current" autocomplete="off">
+                    <label>নতুন পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর)</label>
+                    <input type="password" id="pw-new" autocomplete="new-password">
+                    <label>নতুন পাসওয়ার্ড আবার লিখুন</label>
+                    <input type="password" id="pw-new2" autocomplete="new-password">
+                    <label class="admin-check"><input type="checkbox" id="pw-show-float" checked> লগইনের সময় পাসওয়ার্ড স্ক্রিনের উপরে ভাসিয়ে দেখান</label>
+                    <button type="submit" class="save-btn">পাসওয়ার্ড পরিবর্তন করুন</button>
+                </form>
+            </div>
+
+            <!-- ট্যাব ২: প্রিন্ট ও অর্ডার -->
+            <div id="admin-tab-vouchers" class="admin-tab-content" style="display:none;">
+                <div class="date-filter-bar">
+                    <label for="order-date-filter"><strong>📅 তারিখ:</strong></label>
+                    <input type="date" id="order-date-filter">
+                    <button type="button" class="edit-btn" onclick="setOrderDateToday()">আজ</button>
+                    <button type="button" class="cancel-btn" style="padding:7px 12px;" onclick="clearOrderDate()">সব তারিখ</button>
+                    <button type="button" class="edit-btn" onclick="refreshOrders(true)">🔄 রিফ্রেশ</button>
+                </div>
+                <div id="day-stats" class="day-stats"></div>
+                <div class="print-actions-bar">
+                    <button type="button" class="print-action-btn" onclick="printAllSummary()">📊 ডেইলি সামারি প্রিন্ট</button>
+                    <button type="button" class="print-action-btn" onclick="printAllVouchers()">🖨 এই তারিখের সব ভাউচার প্রিন্ট</button>
+                </div>
+                <div id="admin-orders-container"></div>
+            </div>
+
+            <!-- ট্যাব ৩: হেডার, ব্যানার ও ফুটার -->
+            <div id="admin-tab-catalog" class="admin-tab-content" style="display:none;">
+                <form id="catalog-settings-form" class="admin-form">
+                    <h4>🖼 লোগো ও হেডার সেটআপ</h4>
+                    <label>দোকানের লোগো আপলোড (ইমেজ)</label>
+                    <input type="file" id="set-logo-file" accept="image/*">
+                    <label class="admin-check"><input type="checkbox" id="rm-logo"> বর্তমান লোগো মুছে ফেলুন</label>
+
+                    <label>হেডার ট্যাগলাইন লেখা (ঐচ্ছিক)</label>
+                    <input type="text" id="set-header-tagline">
+
+                    <h4>🎯 ব্যানার ও ক্যাটাগরি সেটআপ</h4>
+                    <label>ব্যানার দেখাবেন কি না?</label>
+                    <select id="set-show-banner">
+                        <option value="yes">হ্যাঁ, দেখান</option>
+                        <option value="no">না, লুকিয়ে রাখুন</option>
+                    </select>
+
+                    <label>ব্যানার পিকচার আপলোড (1000x200)</label>
+                    <input type="file" id="set-banner-file" accept="image/*">
+                    <label class="admin-check"><input type="checkbox" id="rm-banner"> বর্তমান ব্যানার ছবি মুছে ফেলুন</label>
+
+                    <label>ব্যানারের লেখা</label>
+                    <input type="text" id="set-banner-text">
+
+                    <label>'সকল প্রোডাক্ট' বাটনের নাম</label>
+                    <input type="text" id="set-all-cat-label" value="সকল প্রোডাক্ট">
+
+                    <h4>🔻 ফুটার ও QR কোড সেটআপ</h4>
+                    <label>ফুটার পিকচার/ব্যানার (ঐচ্ছিক)</label>
+                    <input type="file" id="set-footer-file" accept="image/*">
+                    <label class="admin-check"><input type="checkbox" id="rm-footer"> বর্তমান ফুটার ছবি মুছে ফেলুন</label>
+
+                    <label>ফুটার লেখা (কপিরাইট বা দোকানের তথ্য)</label>
+                    <input type="text" id="set-footer-text">
+
+                    <label>QR কোড ছবি আপলোড (খালি রাখলে ওয়েবসাইট URL থেকে অটো QR তৈরি হবে)</label>
+                    <input type="file" id="set-qr-file" accept="image/*">
+                    <label class="admin-check"><input type="checkbox" id="rm-qr"> কাস্টম QR মুছে অটো QR ব্যবহার করুন</label>
+
+                    <button type="submit" class="save-btn">হেডার, ব্যানার ও ফুটার সেভ করুন</button>
+                </form>
+            </div>
+
+            <!-- ট্যাব ৪: প্রোডাক্ট ম্যানেজমেন্ট -->
+            <div id="admin-tab-products" class="admin-tab-content" style="display:none;">
+                <h4 id="product-form-heading">➕ নতুন প্রোডাক্ট যুক্ত করুন</h4>
+                <form id="product-manage-form" class="admin-form">
+                    <input type="hidden" id="edit-prod-id">
+
+                    <label>প্রোডাক্টের নাম *</label>
+                    <input type="text" id="prod-title" required>
+
+                    <label>দাম (৳) *</label>
+                    <input type="number" id="prod-price" required>
+
+                    <label>ক্যাটাগরি *</label>
+                    <input type="text" id="prod-category" list="main-cat-list" required>
+                    <datalist id="main-cat-list"></datalist>
+
+                    <label>ইমোজি আইকন (ছবি না থাকলে)</label>
+                    <input type="text" id="prod-emoji" value="🎁">
+
+                    <label>প্রোডাক্টের বিবরণ</label>
+                    <textarea id="prod-description" rows="3"></textarea>
+
+                    <label>প্রোডাক্টের ছবি আপলোড (একাধিক দেওয়া যাবে)</label>
+                    <input type="file" id="prod-images-input" accept="image/*" multiple>
+                    <div id="image-preview-strip" class="preview-strip"></div>
+
+                    <button type="submit" id="save-prod-btn" class="save-btn">প্রোডাক্ট সেভ করুন</button>
+                    <button type="button" id="cancel-edit-btn" class="cancel-btn" style="display:none;" onclick="resetProductForm()">বাতিল</button>
+                </form>
+
+                <h4>📋 বর্তমান প্রোডাক্ট তালিকা</h4>
+                <div id="admin-product-list" class="admin-prod-list"></div>
+            </div>
+        </section>
+
+        <!-- ব্যানার সেকশন -->
+        <section id="banner-section" class="banner-wrapper">
+            <img id="display-banner-img" class="banner-img" src="" alt="" style="display:none;">
+            <div id="display-banner-text" class="banner-text">স্বাগতম আমাদের অনলাইন শপে! সেরা মানের পণ্য ও দ্রুত হোম ডেলিভারি</div>
+        </section>
+
+        <!-- ক্যাটাগরি ট্যাব বার (এর ঠিক উপরে script.js থেকে সার্চ বার ও নিচে সাব-ক্যাটাগরি যুক্ত হবে) -->
+        <div id="category-tabs-container" class="category-tabs"></div>
+
+        <!-- শপিং কার্ট ও অর্ডার কনফার্মেশন প্যানেল -->
+        <section id="cart-panel-box" class="cart-panel" style="display:none;">
+            <div class="panel-header">
+                <h3>🛒 আপনার শপিং কার্ট</h3>
+                <button type="button" class="close-btn" onclick="toggleCartPanel()">✕ বন্ধ করুন</button>
+            </div>
+
+            <div id="cart-items-list" class="cart-items-box"></div>
+
+            <div class="promo-box">
+                <input type="text" id="promo-code-input" placeholder="ভাউচার বা কুপন কোড লিখুন (যেমন: SAVE10)">
+                <button type="button" id="apply-promo-btn">অ্যাপ্লাই</button>
+            </div>
+            <div id="promo-msg" class="promo-msg"></div>
+
+            <form id="order-form" class="checkout-form">
+                <div class="form-group">
+                    <label>আপনার নাম *</label>
+                    <input type="text" id="user-name" placeholder="সম্পূর্ণ নাম লিখুন" autocomplete="name" enterkeyhint="next" required>
+                </div>
+
+                <div class="form-group">
+                    <label>মোবাইল নম্বর *</label>
+                    <input type="tel" id="user-phone" placeholder="01XXXXXXXXX" inputmode="numeric" autocomplete="tel" enterkeyhint="next" required>
+                </div>
+
+                <div class="form-group">
+                    <label>ডেলিভারি ঠিকানা *</label>
+                    <textarea id="user-address" rows="2" enterkeyhint="next" placeholder="গ্রাম/রোড, থানা, জেলা লিখুন" required></textarea>
+                </div>
+
+                <div class="option-section">
+                    <label><strong>💳 পেমেন্ট মাধ্যম নির্বাচন করুন *</strong></label>
+                    <label id="cod-option-label" class="radio-card">
+                        <input type="radio" id="pay-cod" name="payment_method" value="COD" checked onchange="handlePaymentChange()">
+                        ক্যাশ অন ডেলিভারি (COD)
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" id="pay-online" name="payment_method" value="bKash/Nagad" onchange="handlePaymentChange()">
+                        বিকাশ / নগদ (bKash / Nagad)
+                    </label>
+                    <div id="postoffice-cod-warning" class="warning-text" style="display:none;">
+                        ⚠ পোস্ট অফিস ডেলিভারির ক্ষেত্রে ক্যাশ অন ডেলিভারি প্রযোজ্য নয়। সম্পূর্ণ টাকা অগ্রিম পেমেন্ট করতে হবে।
+                    </div>
+                </div>
+
+                <div id="online-payment-fields" class="online-pay-box" style="display:none;">
+                    <div class="merchant-info">
+                        বিকাশ / নগদ পার্সোনাল নম্বর: <strong id="display-merchant-number">01854999250</strong> (Send Money করুন)
+                    </div>
+                    <div class="form-group">
+                        <label>পেমেন্টকারীর মোবাইল নম্বর *</label>
+                        <input type="tel" id="sender-phone" inputmode="numeric" enterkeyhint="next" placeholder="যে নম্বর থেকে টাকা পাঠিয়েছেন">
+                    </div>
+                    <div class="form-group">
+                        <label>ট্রানজেকশন আইডি (Transaction ID) *</label>
+                        <input type="text" id="trx-id" placeholder="TrxID লিখুন">
+                    </div>
+                </div>
+
+                <div class="option-section">
+                    <label><strong>🚚 ডেলিভারি মাধ্যম নির্বাচন করুন *</strong></label>
+                    <label class="radio-card">
+                        <input type="radio" name="delivery" value="inside" checked onchange="handleDeliveryChange()">
+                        <span id="text-inside-label">ঢাকার ভেতরে</span> (৳ <span id="label-inside-charge">60</span>)
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="delivery" value="outside" onchange="handleDeliveryChange()">
+                        <span id="text-outside-label">সারা বাংলাদেশ</span> (৳ <span id="label-outside-charge">120</span>)
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="delivery" value="postoffice" onchange="handleDeliveryChange()">
+                        পোস্ট অফিস (৳ <span id="label-postoffice-charge">30</span>) - সম্পূর্ণ টাকা অগ্রিম পেমেন্ট করতে হবে
+                    </label>
+                </div>
+
+                <div class="bill-summary">
+                    <div><span>উপমোট দাম:</span> <span>৳ <span id="summary-subtotal">0</span></span></div>
+                    <div><span>ডিসকাউন্ট:</span> <span>- ৳ <span id="summary-discount">0</span></span></div>
+                    <div><span>ডেলিভারি চার্জ:</span> <span>৳ <span id="summary-delivery">60</span></span></div>
+                    <div class="grand-total"><span>সর্বমোট বিল:</span> <span>৳ <span id="summary-total">0</span></span></div>
+                </div>
+
+                <button type="submit" id="submit-order-btn" class="confirm-order-btn">অর্ডার কনফার্ম করুন</button>
+            </form>
+        </section>
+
+        <!-- প্রোডাক্ট গ্রিড কন্টেইনার -->
+        <section id="product-container" class="product-grid"></section>
+
+    </main>
+
+    <!-- প্রোডাক্ট ডিটেইলস পপআপ মডাল -->
+    <div id="details-modal" class="modal-overlay" style="display:none;">
+        <div class="modal-box">
+            <button type="button" class="modal-close-btn" onclick="closeModal()">✕</button>
+            <div id="modal-main-media" class="modal-media"></div>
+            <div id="modal-thumb-gallery" class="thumb-gallery"></div>
+            <span id="modal-category-badge" class="cat-badge" style="display:none;"></span>
+            <h3 id="modal-title"></h3>
+            <div id="modal-price" class="modal-price"></div>
+            <p id="modal-description" class="modal-desc"></p>
+            <button type="button" id="modal-add-cart-btn" class="add-cart-btn">🛒 কার্টে যোগ করুন</button>
+        </div>
+    </div>
+
+    <!-- ফুটার সেকশন -->
+    <footer class="shop-footer">
+        <div class="footer-inner">
+            <img id="display-footer-img" class="footer-banner-img" src="" alt="Footer Image" style="display:none;">
+            <p id="display-footer-text">© ২০২৬ Trusted Shop — সর্বস্বত্ব সংরক্ষিত।</p>
+            <div class="footer-qr-box">
+                <img id="display-footer-qr" src="" alt="Website QR Code">
+                <span>স্ক্যান করে ভিজিট করুন</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ডান পাশের ফ্লোটিং বাটনসমূহ (উপরে কার্ট ও নিচে WhatsApp) -->
+    <div class="floating-actions">
+        <a id="whatsapp-help-link" href="https://wa.me/8801854999250" target="_blank" class="float-wa-btn" title="WhatsApp">💬</a>
+        <button type="button" class="float-cart-btn" onclick="toggleCartPanel()" title="কার্ট দেখুন">
+            🛒<span id="float-cart-count">0</span>
+        </button>
+    </div>
+
+    <!-- প্রিন্ট এরিয়া -->
+    <!-- ভাসমান পাসওয়ার্ড (লগইনের সময় স্ক্রিনের উপরে ভাসবে) -->
+    <div id="float-pass-badge" class="float-pass-badge">
+        🔑 অ্যাডমিন পাসওয়ার্ড: <strong id="float-pass-text"></strong>
+        <small>ট্যাপ করলে নিচের বক্সে বসে যাবে</small>
+    </div>
+
+    <!-- অ্যাডমিন লগইন মডাল -->
+    <div id="login-overlay" class="login-overlay">
+        <div class="login-box">
+            <h3>🔐 অ্যাডমিন লগইন</h3>
+            <input type="password" id="login-password" placeholder="পাসওয়ার্ড লিখুন" autocomplete="current-password">
+            <div id="login-msg" class="login-msg"></div>
+            <div class="login-row">
+                <button type="button" id="login-submit-btn" class="save-btn">লগইন</button>
+                <button type="button" id="login-cancel-btn" class="cancel-btn">বাতিল</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="print-area" style="display:none;"></div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

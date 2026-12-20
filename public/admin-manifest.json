@@ -1,0 +1,31 @@
+{
+  "id": "/admin",
+  "name": "Trusted Shop Admin",
+  "short_name": "TS Admin",
+  "description": "Trusted Shop Admin Panel — manage orders, products, delivery slabs, and store analytics.",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "theme_color": "#0B1E38",
+  "background_color": "#0B1E38",
+  "icons": [
+    {
+      "src": "https://res.cloudinary.com/joxfgrk7/image/upload/v1797538377/image_8c89cd29.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "https://res.cloudinary.com/joxfgrk7/image/upload/v1797538377/image_8c89cd29.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "https://res.cloudinary.com/joxfgrk7/image/upload/v1797538377/image_8c89cd29.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "maskable"
+    }
+  ]
+}

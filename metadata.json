@@ -1,0 +1,8 @@
+{
+  "name": "Trusted Shop",
+  "description": "Trusted Shop - অনলাইন শপিং, অটোমেটিক অর্ডার ও Google Sheet/WhatsApp ইন্টিগ্রেশনসহ সম্পূর্ণ ই-কমার্স ও অ্যাডমিন ম্যানেজমেন্ট অ্যাপ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

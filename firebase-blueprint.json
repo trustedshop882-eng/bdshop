@@ -1,0 +1,459 @@
+{
+  "entities": {
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Public storefront configuration document stored under /config/{configId} (settings, categories, subCategories, vouchers, variantPresets).",
+      "type": "object",
+      "properties": {
+        "configId": {
+          "type": "string",
+          "description": "Identifier of the config document (settings, categories, subCategories, vouchers, variantPresets).",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Indicates the configuration document is readable by storefront visitors."
+        },
+        "data": {
+          "type": "object",
+          "description": "Configuration payload object or wrapped list."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when config was last updated."
+        }
+      },
+      "required": ["configId", "isPublic", "data", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A catalog product with pricing, category metadata, lightweight image references, and optional variants.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "number",
+          "description": "Numeric product identifier."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "titleEn": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "titleBn": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "price": {
+          "type": "number"
+        },
+        "salePrice": {
+          "type": "number"
+        },
+        "discountPercent": {
+          "type": "number"
+        },
+        "discountDurationDays": {
+          "type": "number"
+        },
+        "discountDurationHours": {
+          "type": "number"
+        },
+        "timedDiscountEnabled": {
+          "type": "boolean"
+        },
+        "discountStartedAt": {
+          "type": "number"
+        },
+        "discountExpiresAt": {
+          "type": "number"
+        },
+        "sku": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "stock": {
+          "type": "number"
+        },
+        "stockAlert": {
+          "type": "number"
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "isFreeDelivery": {
+          "type": "boolean"
+        },
+        "officialWarranty": {
+          "type": "boolean"
+        },
+        "topReviewed": {
+          "type": "boolean"
+        },
+        "ratingAvg": {
+          "type": "number"
+        },
+        "reviewCount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Active", "Inactive"]
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "categoryEn": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "categoryBn": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "subCategory": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "emoji": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "descriptionEn": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "descriptionBn": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "images": {
+          "type": "array",
+          "description": "List of image URLs or fbimg://<id> references."
+        },
+        "variants": {
+          "type": "array",
+          "description": "List of variant groups and options with per-option image references."
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "title", "price", "category", "subCategory", "emoji", "description", "images", "isPublic", "updatedAt"]
+    },
+    "ProductImage": {
+      "title": "ProductImage",
+      "description": "Dedicated document storing a single uploaded image (<200KB binary, <=420KB data URL) so product documents never exceed Firestore's 1MB limit.",
+      "type": "object",
+      "properties": {
+        "imageId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dataUrl": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 420000
+        },
+        "sizeKB": {
+          "type": "number"
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 64
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "uploadedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["imageId", "dataUrl", "sizeKB", "mimeType", "isPublic", "uploadedBy", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order document containing line items, delivery details, and customer PII (accessible only to admins after creation).",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "timestamp": {
+          "type": "number"
+        },
+        "dateISO": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "zone": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "area": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "address": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 500
+        },
+        "items": {
+          "type": "array"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["COD", "bKash/Nagad"]
+        },
+        "senderNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "trxId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "deliveryMethod": {
+          "type": "string",
+          "enum": ["inside", "outside", "postoffice"]
+        },
+        "deliveryLabel": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "freeDeliveryApplied": {
+          "type": "boolean"
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "voucherDiscount": {
+          "type": "number"
+        },
+        "socialFollowDiscount": {
+          "type": "number"
+        },
+        "socialFollowDiscountPercent": {
+          "type": "number"
+        },
+        "deliveryCharge": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "voucherCode": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "pathaoConsignmentId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "pathaoStatus": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "pathaoSentAt": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderId",
+        "timestamp",
+        "dateISO",
+        "date",
+        "customerName",
+        "phone",
+        "address",
+        "items",
+        "paymentMethod",
+        "senderNumber",
+        "trxId",
+        "deliveryMethod",
+        "deliveryLabel",
+        "subtotal",
+        "discount",
+        "deliveryCharge",
+        "total",
+        "voucherCode",
+        "status",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Allowlisted admin user UID record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "AdminData": {
+      "title": "AdminData",
+      "description": "Admin-only private records such as customer fraud blacklist entries.",
+      "type": "object",
+      "properties": {
+        "docId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "entries": {
+          "type": "array",
+          "description": "Bounded list of blacklisted customer entries."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["docId", "entries", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Registered customer profile (no passwords or hashes). Public create allowed; reads/updates/deletes restricted to admins.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "email": { "type": "string", "maxLength": 160 },
+        "wishlistProductIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "name", "wishlistProductIds", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Public customer product review without sensitive PII.",
+      "type": "object",
+      "properties": {
+        "reviewId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "number" },
+        "productTitle": { "type": "string", "maxLength": 200 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 800 },
+        "photos": { "type": "array" },
+        "verifiedPurchase": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reviewId", "productId", "customerName", "rating", "comment", "photos", "isPublic", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/config/{configId}": {
+      "schema": { "$ref": "#/entities/StoreConfig" },
+      "description": "Public store settings, categories, subCategories, vouchers, and variantPresets."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catalog products with lightweight fbimg:// image references and variants."
+    },
+    "/productImages/{imageId}": {
+      "schema": { "$ref": "#/entities/ProductImage" },
+      "description": "Individual uploaded image payloads stored as separate docs under 420KB each."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders (public create, admin-only read and delete to protect PII)."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Additional admin allowlist records."
+    },
+    "/adminData/{docId}": {
+      "schema": { "$ref": "#/entities/AdminData" },
+      "description": "Admin-only private operational data (fraud blacklist)."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Registered customer profiles (public create without passwords; admin-only read/update/delete)."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Public customer product reviews (admin-managed writes)."
+    }
+  }
+}
